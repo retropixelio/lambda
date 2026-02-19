@@ -42,7 +42,7 @@ class SmarthomeUseCase:
                         self.__mqtt.publish(
                             id,
                             json.dumps({
-                                "deviceId": id[:20],
+                                "deviceId": id,
                                 "onoff": excecute.params["on"]
                             })
                         )
@@ -52,7 +52,7 @@ class SmarthomeUseCase:
                         self.__mqtt.publish(
                             id,
                             json.dumps({
-                                "deviceId": id[:20],
+                                "deviceId": id,
                                 "color": {
                                     "red": rgb[0],
                                     "green": rgb[1],
@@ -65,11 +65,11 @@ class SmarthomeUseCase:
                         self.__mqtt.publish(
                             id,
                             json.dumps({
-                                "deviceId": id[:20],
+                                "deviceId": id,
                                 "brightness": int(excecute.params["brightness"] * 255 / 100)
                             })
                         )
-                device = self.__firebase.get_device(id[:20])
+                device = self.__firebase.get_device(id)
                 if not device.online: 
                     payload = {
                         "ids": [id],
@@ -88,7 +88,7 @@ class SmarthomeUseCase:
     def __query(self, body: Input, req_id):
         payload = {}
         for device in body.payload.devices:
-            data = self.__firebase.get_device(device.id[:20])
+            data = self.__firebase.get_device(device.id)
             if data.online:
                 payload[device.id] = {
                     "on": data.onoff,

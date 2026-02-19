@@ -16,7 +16,7 @@ class ConnectedUseCase:
         if not device:
             device = Device()
             device.id = payload.client_id
-            device.device_id = payload.client_id[:20]
+            device.device_id = payload.client_id
             device.color = Color()
             device.brightness = 255 # ESP32 bug (delete this line)
         if payload.event_type == "disconnected":
@@ -34,7 +34,7 @@ class StateUseCase:
         self.__homegraph = homegraph
     
     def execute(self, state: DeviceState):
-        device = self.__firebase.get_device(state.device_id[:20])
+        device = self.__firebase.get_device(state.device_id)
         if state.ip is not None: device.ip=state.ip
         if state.onoff is not None: device.onoff=state.onoff
         if state.ambilight is not None: device.ambilight=state.ambilight
