@@ -16,7 +16,11 @@ class DevicesUseCase:
                 'data': []
             }, 200)
         return response_object({
-            'list': [device.to_dict() for device in user.devices]
+            'data': [
+                device.to_dict()
+                    .update(self.__firebase.get_device(device.id).to_dict()) 
+                for device in user.devices
+            ]
         }, 200)
     
 class AddDeviceUseCase:
