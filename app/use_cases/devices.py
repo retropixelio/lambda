@@ -16,7 +16,7 @@ class DevicesUseCase:
                 'data': []
             }, 200)
         return response_object({
-            'list': user.devices.to_dict()
+            'list': [device.to_dict() for device in user.devices]
         }, 200)
     
 class AddDeviceUseCase:
