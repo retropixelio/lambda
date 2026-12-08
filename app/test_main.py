@@ -207,14 +207,13 @@ class TestGlobal:
             body=[{
                 'id': self.device,
                 'state': {
-                    'deviceId': self.device,
                     'onoff': True
                 }
             }],
             authorization= f'Bearer {self.firebase}'
         )
         response = lambda_handler(refresh_object, None)
-        args[-1].assert_called_with(self.device, json.dumps({'deviceId': self.device,'onoff': True}))
+        args[-1].assert_called_with(self.device, json.dumps({'onoff': True,'deviceId': self.device}))
         assert response['statusCode'] == 201
 
     def test_smarthome_sync(self, *_):
