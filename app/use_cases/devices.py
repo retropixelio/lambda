@@ -13,22 +13,10 @@ class DevicesUseCase:
         user = self.__firebase.get_user_info()
         if not user or not user.devices: 
             return response_object({
-                'list': [],
-                'states': {}
+                'data': []
             }, 200)
-        device_list = []
-        device_states = {}
-        for device in user.devices:
-            data = self.__firebase.get_device(device.id)
-            data.name = device.nickname
-            data.room = device.room
-            device_list.append(data.id)
-            device_states.update({
-                data.id: data.to_dict(),
-            })
         return response_object({
-            'list': device_list,
-            'states': device_states
+            'list': user.devices.to_dict()
         }, 200)
     
 class AddDeviceUseCase:
