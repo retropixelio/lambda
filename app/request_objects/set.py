@@ -12,7 +12,6 @@ class Color(FromDictMixin):
 
 @dataclasses.dataclass
 class State(FromDictMixin):
-    device_id: str = None
     onoff: bool = None
     ambilight: bool = None
     chrome: int = None

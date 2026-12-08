@@ -17,8 +17,11 @@ class DevicesUseCase:
             }, 200)
         return response_object({
             'data': [
-                device.to_dict()
-                    .update(self.__firebase.get_device(device.id).to_dict()) 
+                device.to_dict() | (
+                    dynamo_device.to_dict()
+                    if (dynamo_device := self.__firebase.get_device(device.id))
+                    else {}
+                )
                 for device in user.devices
             ]
         }, 200)

@@ -15,7 +15,7 @@ class SetUseCase:
             self.__mqtt.publish(
                 device.id, 
                 json.dumps(
-                    {key: value for key,value in device.state.to_dict().items() if value is not None}
+                    {key: value for key,value in device.state.to_dict().items() if value is not None} | {"deviceId" : device.id}
                 )
             )
         return response_object({}, 201)
