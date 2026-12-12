@@ -11,9 +11,7 @@ class Color(FromDictMixin):
 
 @dataclasses.dataclass
 class Device(FromDictMixin):
-    id: str = None
     device_id: str = None
-    users: List[str] = dataclasses.field(default_factory=list)
     online: bool = False
     ip: str = None
     onoff: bool = False
@@ -22,6 +20,7 @@ class Device(FromDictMixin):
     color: Color = None
     brightness: int = 0
     speed: int = 0
+    leds: int = 0
 
 @dataclasses.dataclass
 class ColorState(FromDictMixin):
