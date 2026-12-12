@@ -1,10 +1,8 @@
 import json
 import jwt
-from cryptography.x509 import load_pem_x509_certificate
-from cryptography.hazmat.backends import default_backend
+
 import datetime
 from unittest.mock import patch
-import bcrypt
 from urllib.parse import urlencode
 import base64
 
@@ -61,7 +59,8 @@ device = Device.from_dict({
         "t": 16777215,
     },
     "brightness": 100,
-    "speed": 1000,
+    "speed": 255,
+    "leds": 120
 })
 
 devices = [UserDevice(
