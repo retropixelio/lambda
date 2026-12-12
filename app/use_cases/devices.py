@@ -40,8 +40,6 @@ class AddDeviceUseCase:
                 room = request.room
             ))
             device = self.__firebase.get_device(request.id)
-            device.users.append(user.user_id)
-            device.users = list(set(device.users))
             self.__firebase.create_user(user)
             self.__firebase.set_state(device)
             self.__homegraph.request_sync(user.user_id)
@@ -56,17 +54,17 @@ class DeleteDeviceUseCase:
     
     def execute(self, request: DeviceRequest):
         user = self.__firebase.get_user_info()
-        device = self.__firebase.get_device(request.id)
+        # device = self.__firebase.get_device(request.id)
         user.devices = [
             user_device 
             for user_device in user.devices 
             if user_device.id != request.id
         ]
-        device.users = [
-            item
-            for item in device.users
-            if item != user.user_id
-        ]
+        # device.users = [
+        #     item
+        #     for item in device.users
+        #     if item != user.user_id
+        # ]
         self.__firebase.create_user(user) 
         self.__homegraph.request_sync(user.user_id)
         return response_object({}, 201)

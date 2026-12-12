@@ -22,8 +22,8 @@ class ConnectedUseCase:
         if payload.event_type == "connected":
             device.online = True
         self.__firebase.set_state(device)
-        for user in device.users:
-            self.__homegraph.report_state(user, device)
+        # for user in device.users:
+        #     self.__homegraph.report_state(user, device)
         return response_object({}, 200)
     
 class StateUseCase:
@@ -46,6 +46,6 @@ class StateUseCase:
         if state.speed is not None: device.speed=state.speed
         if not device.leds: device.leds = 120
         self.__firebase.set_state(device)
-        for user in device.users:
-            self.__homegraph.report_state(user, device)
+        # for user in device.users:
+        #     self.__homegraph.report_state(user, device)
 
