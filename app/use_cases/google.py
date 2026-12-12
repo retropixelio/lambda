@@ -118,7 +118,7 @@ class SmarthomeUseCase:
             "payload": {
                 "agentUserId": self.__firebase.get_user(),
                 "devices": [{
-                    "id": self.__firebase.get_device(device.id).id,
+                    "id": self.__firebase.get_device(device.id).device_id,
                     "type": "action.devices.types.LIGHT",
                     "traits": [
                         "action.devices.traits.OnOff",
